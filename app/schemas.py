@@ -67,3 +67,17 @@ class PostOut(BaseModel):
     likes: int
     dislikes: int
     comments: list[CommentOut]
+
+
+class ReactionRequest(BaseModel):
+    value: Literal["like", "dislike"]
+
+
+class ReactionOut(BaseModel):
+    post_id: int
+    likes: int
+    dislikes: int
+
+
+class CommentCreate(BaseModel):
+    body: str = Field(max_length=2000, pattern=r"\S")

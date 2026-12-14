@@ -19,6 +19,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Piazza API", lifespan=lifespan)
 app.include_router(auth.router)
 app.include_router(posts.router)
+app.include_router(posts.topics_router)
 
 
 @app.exception_handler(RequestValidationError)
