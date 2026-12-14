@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app import auth, models
+from app import auth, models, posts
 from app.database import Base, engine
 from app.security import get_secret
 
@@ -18,6 +18,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Piazza API", lifespan=lifespan)
 app.include_router(auth.router)
+app.include_router(posts.router)
 
 
 @app.exception_handler(RequestValidationError)
