@@ -41,3 +41,28 @@
 
 - **Problems**
 - Docker Desktop failed to open, so I changed the build location to a VM.
+
+
+## Milestone 5: Kubernetes deployment on GKE (2026-12-15)
+
+**Commits:**
+- https://github.com/lspss94219/piazza/commit/6251033 Kubernetes manifests
+- https://github.com/lspss94219/piazza/commit/e9c85f1 version 1.1.0 and image tag update
+- https://github.com/lspss94219/piazza/commit/1d3dabb README Kubernetes instructions
+
+**What I did**
+- Created a GKE Autopilot cluster (europe-west2) and deployed Piazza with a Deployment (1 replica, Recreate), a LoadBalancer Service, a 1Gi PVC mounted at `/data`, a ConfigMap and a Secret for `JWT_SECRET` (created with kubectl, not committed).
+- Verified `/health` and `/docs` through the external IP, registered a user and created a post.
+- Deleted the Pod; the Deployment created a new one on the same PVC and the post was still returned.
+- Raised the API version to 1.1.0, built and pushed `lspss94219/piazza:1.1.0`, and updated the Deployment. The Swagger version changed from 0.1.0 to 1.1.0, the earlier post kept its id and `created_at`, and a new post got id 2.
+- Deleted the Deployment, Service, PVC, Secret and the cluster afterwards, and checked that no forwarding rules, addresses or PVC disks remained.
+
+**Decisions**
+- 1 replica and Recreate because SQLite allows one writer.
+- `fsGroup: 1000` so the non-root container can write to the volume.
+- Secret created imperatively so no key appears in the repository.
+
+**Problems**
+- The first Pod stayed Pending for about two minutes while Autopilot created a node.
+- The VM's Docker Hub login had expired, so the first push was denied; I logged in again with an access token and pushed.
+- After reloading Swagger the old responses and my login were gone and I thought the data was lost. A new post received id 2, which showed post 1 still existed, and `GET /posts` returned both.
