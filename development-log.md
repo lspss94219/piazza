@@ -14,3 +14,10 @@
   - https://github.com/lspss94219/piazza/commit/7a2c394 (authentication)
   - https://github.com/lspss94219/piazza/commit/95cc022 (posts)
   - https://github.com/lspss94219/piazza/commit/e1abbcd (interactions and ranking)
+
+
+  ## Milestone 3 – Automated testing (2026-12-15)
+
+- **Work completed:** Added 12 unit tests and 69 API tests covering TC01–TC20 and the extra cases, plus a test matrix and saved output. All 81 passed.
+- **Decision / problem:** Each test uses its own temporary database and a controllable clock, so tests do not depend on order or waiting.
+- **Commits:** https://github.com/lspss94219/piazza/commit/cc5e98308053e2d3f40e9f8f917c8309fcb7a2f8
